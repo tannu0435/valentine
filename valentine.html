@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine 💘</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
+    }
+
+    /* Falling hearts */
+    .heart-fall {
+      position: fixed;
+      top: -10px;
+      font-size: 18px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    .container, .love-page {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      width: 92%;
+      max-width: 420px;
+      padding: 25px 20px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    .love-page {
+      display: none;
+    }
+
+    .heart {
+      font-size: 55px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    h1 {
+      color: #ff3366;
+      font-size: 26px;
+      margin: 10px 0;
+    }
+
+    p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      margin: 15px 0;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      background-color: #ff3366;
+      color: white;
+      border: none;
+      padding: 14px 26px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 55%;
+      top: 0;
+      background-color: #999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Question Page -->
+  <div class="container" id="questionPage">
+    <div class="heart">❤️</div>
+
+    <h1>Hey Cupcake 🧁💗</h1>
+
+    <p>
+      You make my days brighter and my heart happier.
+      With you, everything feels safe and special.
+      <br><br>
+      So Cupcake… I have one cute question 🙈
+    </p>
+
+    <h1>Will you be my Valentine? 🌹</h1>
+
+    <div class="buttons">
+      <button onclick="yesClicked()">YES 💖</button>
+      <button id="noBtn" ontouchstart="moveNo()" onmouseover="moveNo()">NO 🙈</button>
+    </div>
+  </div>
+
+  <!-- Love Page -->
+  <div class="love-page" id="lovePage">
+    <div class="heart">💖</div>
+
+    <h1>You Said YES 🥹🧁</h1>
+
+    <p>
+      Thank you for choosing me, Cupcake.
+      I may not be perfect, but my love for you is real and true.
+      <br><br>
+      I promise to care for you, support you,
+      and always try to make you smile.
+      <br><br>
+      You are my favorite person,
+      my comfort place,
+      and my forever Valentine 💕
